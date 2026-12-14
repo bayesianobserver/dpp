@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About TickMath</title>
+<meta name="description" content="One math worksheet a day, free, in the child's own language.">
+<style>
+:root { --fg: #1d1d1f; --bg: #fff; --muted: #777; --line: #e5e5e5; --link: #0b62c4; --chip: #f1f4f8; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e8e8ea; --bg: #161618; --muted: #9a9aa0; --line: #333; --link: #6ab0ff; --chip: #24262b; }
+}
+body { font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans", sans-serif; max-width: 44rem;
+       margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: var(--fg); background: var(--bg); }
+h1 { font-size: 1.8rem; margin: 0; }
+h1 a { color: inherit; text-decoration: none; }
+.tagline { margin: 0.1rem 0 1rem; color: var(--muted); font-size: 1.05rem; }
+.tagline a { margin-left: 0.8rem; font-size: 0.95rem; }
+/* the About page */
+.prose h2 { display: block; font-size: 1.2rem; }
+.prose p, .prose li { max-width: 38rem; }
+.prose ul { list-style: disc; padding-left: 1.3rem; }
+.prose li { margin: 0.35rem 0; }
+.prose .lead { font-size: 1.1rem; }
+h2 { display: flex; align-items: center; gap: 0.7rem; margin-top: 1.6rem; font-size: 1.3rem;
+     border-bottom: 1px solid var(--line); padding-bottom: 0.4rem; }
+h2 svg { height: 1rem; width: auto; }
+@media (prefers-color-scheme: dark) { h2 svg rect { stroke: #ccc; } h2 svg rect[fill="#ffffff"] { fill: var(--bg); } }
+a { color: var(--link); }
+ul { list-style: none; padding: 0; margin: 0; }
+/* one block per date: the date on the left, one row per language on the right */
+/* one block per date: the date on the left, one row per language on the right.
+   Fallback: a fixed-width language column, so most names line up. */
+li.day-block { display: grid; grid-template-columns: 7.5rem 1fr; align-items: start; gap: 0.3rem 1rem;
+               padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+li.day-block:first-child .day { font-weight: 700; }
+.day { font-variant-numeric: tabular-nums; padding-top: 0.3rem; }
+.langs { display: grid; grid-template-columns: minmax(11.5rem, max-content) auto auto auto 1fr; align-items: center; gap: 0.35rem 0.6rem; }
+/* Where subgrid works: every date of every grade shares one set of columns, so flags, names and
+   icons line up even when a date or a grade has fewer languages. */
+@supports (grid-template-columns: subgrid) {
+  .grades { display: grid; grid-template-columns: 7.5rem max-content auto auto auto 1fr; column-gap: 0.6rem; }
+  .grades > h2 { grid-column: 1 / -1; }
+  ul.days { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  li.day-block { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 0.6rem; }
+  .day { grid-column: 1; }
+  .langs { grid-column: 2 / -1; grid-template-columns: subgrid; }
+}
+.lang { padding-right: 0.6rem; display: inline-flex; align-items: center; gap: 0.45rem; }
+.flag { width: 1.25em; height: auto; border: 1px solid #ddd; border-radius: 2px; flex: none; }
+.chip { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 1.9rem;
+        background: var(--chip); border-radius: 0.45rem; color: var(--link); }
+a.chip:hover { outline: 2px solid var(--link); }
+.chip.later { background: none; color: var(--muted); }
+.icon { width: 1.15rem; height: 1.15rem; flex: none; }
+@media (max-width: 30rem) {
+  li.day-block { grid-template-columns: 1fr; } .day { padding-top: 0; }
+  @supports (grid-template-columns: subgrid) {
+    .grades { grid-template-columns: max-content auto auto auto 1fr; }
+    li.day-block { grid-template-columns: subgrid; }
+    .day, .langs { grid-column: 1 / -1; }
+  }
+}
+</style>
+</head>
+<body>
+  <h1><a href="../">TickMath</a></h1>
+  <p class="tagline">One math worksheet a day</p>
+  <main class="prose">
+<p class="lead">TickMath publishes one free math worksheet a day for each grade, in English and in
+several other languages, so that children around the world can practice every day in the language they think in. My starting focus is vernacular languages in India.</p>
+
+<h2>How it works</h2>
+<ul>
+  <li><strong>A new worksheet every day.</strong> Each sheet is a short set of problems on a mix of topics
+    for that grade, as a PDF ready to print.</li>
+  <li><strong>In the child's own language.</strong> Each sheet appears in every language its grade offers,
+    with names, money and everyday situations that fit that language.</li>
+  <li><strong>Answers the next day.</strong> The answer key for each sheet is published a day later,
+    so children try the problems first.</li>
+  <li><strong>Check a worked sheet.</strong> Take photos of a sheet the child has done on paper and get a
+    short report on what they understood and what to practice next, in the sheet's language and in English.
+    This is free during the pilot and simply needs an access code from me, but will be a very low-cost paid
+    service later, designed to be affordable to the target users.</li>
+</ul>
+
+<h2>Why I made this</h2>
+<p>Having lived in multiple countries (Kenya, India, Nigeria, Mauritius, USA) and multiple parts of India that speak different languages (U.P. (Hindi), Andhra Pradesh (Telugu), Mumbai (Marathi), Chennai (Tamil), Bangalore (Kannada)), I realize that not everyone is comfortable with English as a language in which they <em>think</em>. Learning a technical subject like mathematics while also picking up English can seem daunting, and many students shy away, or develop misconceptions because of an unfamiliar English word.</p>
+<p>Separately, children in many different parts of the world do not have the privilege of individualized attention from high quality teachers. Low-cost AI can bridge both these problems, but I think realizing its potential depends on the execution. TickMath is my attempt to bridge these two gaps. I am starting with math because I believe math education is transformational for children, and the confidence it builds can propel students in their lives along several dimensions.</p>
+
+<h2>Who is behind it</h2>
+<p>TickMath is based in New York. I run it with a small, dedicated, distributed team, committed to impacting educational outcomes on a global scale.</p>
+<p>Questions, ideas, or a mistake on a sheet? Write to <a href="mailto:info@tickmath.com">info@tickmath.com</a>.</p>
+
+<h2>Photos of worked sheets</h2>
+<p>When you use the checker, here is what happens to the photos:</p>
+<ul>
+  <li>They are stored on my own server. Hidden phone data in the photos, such as location,
+    is removed when they arrive.</li>
+  <li>They are read by an AI system, which writes the report.</li>
+  <li>The report is at a private link that only you are given. Anyone you share that link with can open it.</li>
+  <li>I do not show the photos to anyone else, sell them, or use them for advertising.</li>
+  <li>I keep photos and reports for 1 year.
+    To have them deleted sooner, write to me with the report's link.</li>
+  <li>Please don't write the child's full name on the sheet. A first name or nothing at all is enough.</li>
+</ul>
+<p>The site has no ads and no tracking. The checker remembers your access code, language and grade
+on your device so you don't have to enter them again.</p>
+  </main>
+</body>
+</html>
